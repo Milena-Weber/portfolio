@@ -289,7 +289,6 @@ body {
 
 .project-page + .contact-footer {
     column-gap: clamp(12px, 3vw, 20px);
-    padding: 20px 25px 25px;
 }
 
 .project-gallery-p2 {
@@ -548,7 +547,7 @@ body {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     column-gap: 25px;
-    padding: 100px 25px 25px;
+    padding: 25px;
 }
 
 .contact-group {
@@ -624,7 +623,7 @@ body {
 @media (max-width: 700px) {
     .contact-footer {
         column-gap: 20px;
-        padding: 60px 20px 30px;
+        padding: 25px;
     }
 
     .contact-group {
