@@ -61,6 +61,9 @@ function randomizeNavigationColors() {
         const color = colors[index];
         shape.style.fill = color;
     });
+
+    const technicalHomeCircle = document.querySelector(".technical-home-link .mark-plum");
+    if (technicalHomeCircle) technicalHomeCircle.style.fill = colors[1];
 }
 
 function randomizeInfoBadgeColor() {
@@ -178,25 +181,28 @@ function sizeContactCopy() {
 }
 
 function setupNavigationTooltips() {
-    if (!navSvg || !navTooltip) return;
+    const tooltipTargets = [navSvg, document.querySelector(".technical-home-link")].filter(Boolean);
+    if (!tooltipTargets.length || !navTooltip) return;
 
-    navSvg.addEventListener("pointermove", (event) => {
-        const shape = event.target.closest("[data-tooltip]");
-        if (!shape) {
+    tooltipTargets.forEach((target) => {
+        target.addEventListener("pointermove", (event) => {
+            const shape = event.target.closest("[data-tooltip]");
+            if (!shape) {
+                navTooltip.classList.remove("is-visible");
+                return;
+            }
+
+            navTooltip.textContent = shape.dataset.tooltip;
+            navTooltip.classList.add("is-visible");
+            const left = Math.min(event.clientX + 10, window.innerWidth - navTooltip.offsetWidth - 8);
+            const top = Math.min(event.clientY + 16, window.innerHeight - navTooltip.offsetHeight - 8);
+            navTooltip.style.left = `${Math.max(8, left)}px`;
+            navTooltip.style.top = `${Math.max(8, top)}px`;
+        });
+
+        target.addEventListener("pointerleave", () => {
             navTooltip.classList.remove("is-visible");
-            return;
-        }
-
-        navTooltip.textContent = shape.dataset.tooltip;
-        navTooltip.classList.add("is-visible");
-        const left = Math.min(event.clientX + 10, window.innerWidth - navTooltip.offsetWidth - 8);
-        const top = Math.min(event.clientY + 16, window.innerHeight - navTooltip.offsetHeight - 8);
-        navTooltip.style.left = `${Math.max(8, left)}px`;
-        navTooltip.style.top = `${Math.max(8, top)}px`;
-    });
-
-    navSvg.addEventListener("pointerleave", () => {
-        navTooltip.classList.remove("is-visible");
+        });
     });
 }
 
