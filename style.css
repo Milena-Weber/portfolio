@@ -7,6 +7,10 @@ body {
     min-height: 100vh;
 }
 
+.mobile-notice {
+    display: none;
+}
+
 .header-mark {
     position: fixed;
     z-index: 2;
@@ -705,4 +709,36 @@ body {
     background-color: var(--badge-color, #775589);
     color: #fff;
     font: 600 40px/1 Arial, sans-serif;
+}
+
+@media (max-width: 700px) {
+    body > :not(.header-mark):not(.mobile-notice) {
+        display: none !important;
+    }
+
+    .header-mark {
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100vw;
+    }
+
+    .header-mark a {
+        pointer-events: none;
+    }
+
+    .mobile-notice {
+        position: fixed;
+        z-index: 3;
+        top: 8.3vh;
+        left: 18%;
+        display: block;
+        width: 67%;
+        margin: 0;
+        font-family: hagrid, sans-serif;
+        font-size: clamp(24px, min(13.3vw, 6.3vh), 58px);
+        font-weight: 300;
+        line-height: 0.96;
+    }
 }

@@ -441,6 +441,20 @@ function fitHeaderName() {
 function updateNavigationMark() {
     if (!headerMark || !header) return;
 
+    const navigationLinks = headerMark.querySelectorAll("a");
+    if (window.matchMedia("(max-width: 700px)").matches) {
+        headerMark.style.width = "100vw";
+        headerMark.style.top = "auto";
+        headerMark.style.bottom = "0";
+        headerMark.setAttribute("aria-hidden", "true");
+        navigationLinks.forEach((link) => link.setAttribute("tabindex", "-1"));
+        return;
+    }
+
+    headerMark.style.bottom = "";
+    headerMark.removeAttribute("aria-hidden");
+    navigationLinks.forEach((link) => link.removeAttribute("tabindex"));
+
     const viewportWidth = window.innerWidth;
     const startWidth = Math.max(0, (viewportWidth - 100) / 3);
     const columnWidth = Math.max(0, (viewportWidth - 175) / 6);
