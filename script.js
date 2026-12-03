@@ -13,6 +13,7 @@ const navColors = ["#f6d34f", "#8c2b63", "#456b3b", "#7160a5", "#243779", "#eba4
 
 const colorStorageKeys = [
     "navigation-colors",
+    "info-badge-color",
     "slideshow-arrow-colors",
     "text-decoration-colors",
     "image-decorations",
@@ -59,6 +60,35 @@ function randomizeNavigationColors() {
     shapes.forEach((shape, index) => {
         const color = colors[index];
         shape.style.fill = color;
+    });
+}
+
+function randomizeInfoBadgeColor() {
+    const infoBadge = document.querySelector(".info-badge");
+    if (!infoBadge) return;
+
+    const color = sessionStorage.getItem("info-badge-color") || chooseColor();
+    infoBadge.style.setProperty("--badge-color", color);
+    sessionStorage.setItem("info-badge-color", color);
+}
+
+function setupInfoBadgeToggle() {
+    const infoBadge = document.querySelector("[data-info-toggle]");
+    if (!infoBadge) return;
+
+    const infoTextId = infoBadge.getAttribute("aria-controls");
+    if (!infoTextId) return;
+
+    const infoText = document.getElementById(infoTextId);
+    if (!infoText) return;
+
+    infoBadge.addEventListener("click", () => {
+        const isExpanded = infoBadge.getAttribute("aria-expanded") === "true";
+        infoBadge.setAttribute("aria-expanded", String(!isExpanded));
+        infoBadge.setAttribute("aria-label", isExpanded
+            ? "Mitwirkenden-Text anzeigen"
+            : "Mitwirkenden-Text ausblenden");
+        infoText.hidden = isExpanded;
     });
 }
 
@@ -435,6 +465,8 @@ window.addEventListener("resize", sizeContactCopy);
 document.fonts.ready.then(updateHeaderLayout);
 document.fonts.ready.then(sizeContactCopy);
 randomizeNavigationColors();
+randomizeInfoBadgeColor();
+setupInfoBadgeToggle();
 randomizeProjectSlideshowColors();
 randomizeTextDecoration();
 randomizeImageDecorations();
